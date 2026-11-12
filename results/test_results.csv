@@ -1,0 +1,10 @@
+ID,Feature,Input,Expected,Actual,Result
+T1,"R1,R3,R5 normal BOM","C-segment ICE, premium tech, ADAS L1","19 slots filled, 0 compatibility violations","19 slots, 0 violations",PASS
+T2,"R1,R5 boundary",Smallest (A/economy/L0) and largest (D/EV dual/luxury/L2) config,Both give 19 slots and 0 violations,"19/19 slots, 0/0 violations",PASS
+T3,R9 negative (novel variant),A-segment + dual-motor EV + luxury + ADAS L2 (never built),No crash; flagged as novel (0 historical builds); BOM still returned,"history count 0, BOM returned with 19 slots, no crash",PASS
+T4,R4 rule mining,"Mined rules from 8,000 noisy records",Rule: 15-inch alloy wheel => tyre TYR-185-65R15,"['TYR-185-65R15'], support 1374, confidence 0.982",PASS
+T5,R8 special edition,Force 16-inch alloy wheel on a C-segment base (base wheel differs),Wheel = 16-inch (forced) and tyre changes to TYR-205-55R16 (knock-on),"wheel WHL-18INCH-ALLOY -> WHL-16INCH-ALLOY, tyre TYR-235-55R18 -> TYR-205-55R16",PASS
+T6,R6 validation (negative),15-inch wheel deliberately paired with 19-inch tyre,At least 1 violation reported,1 violation(s) found,PASS
+T7,R14 constraints reduce violations,"150 unseen D-segment configs, model trained without D",Violations per BOM with rules < without rules,0.493 without rules vs 0.120 with rules,PASS
+T8,R18 reproducibility,Generate 500 rows twice with the same seed,Identical datasets,identical,PASS
+T9,"R12,R15 noise injection","Same seed, noise 0 vs 0.015",About 1.5% of cells differ (0.5% to 2.5% allowed),1.17% of cells differ,PASS
