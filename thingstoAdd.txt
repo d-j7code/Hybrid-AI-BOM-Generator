@@ -1,0 +1,3 @@
+Use transfer learning
+Try with deep learning and Neural Networks
+Make it more research oriented
